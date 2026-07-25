@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let'z Energy Gum · Foco + Energia em goma de mascar</title>
+<meta name="description" content="Let'z Energy Gum: suplemento alimentar em goma de mascar com cafeína, taurina, B6 e B12. Zero açúcar, vegano, sem glúten. Descubra o sabor da energia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#F70091;
+    --primary-dark:#C2007A;
+    --lime:#C3FC2F;
+    --ink:#030309;
+    --ink-soft:#383A45;
+    --background:#FBFAF6;
+    --card:#FFFFFF;
+    --muted:#F3F2EE;
+    --border:#DCDDE5;
+    --accent:#FAE9EF;
+    --radius:0.875rem;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--background);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  .container{max-width:72rem;margin:0 auto;padding:0 1.5rem;}
+  h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:-0.02em;margin:0;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:0.5rem;
+    font-family:var(--font-body);font-size:11px;font-weight:600;
+    letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--primary);
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:999px;background:var(--lime);flex-shrink:0;}
+  .pill{
+    display:inline-flex;align-items:center;gap:0.4rem;
+    padding:0.4rem 0.9rem;border-radius:999px;
+    font-size:12px;font-weight:600;letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .pill-lime{background:var(--lime);color:var(--ink);}
+  .pill-outline{background:rgba(255,255,255,0.6);border:1.5px solid var(--primary);color:var(--primary);}
+  .pill-ink{background:var(--ink);color:#fff;}
+  .btn{
+    display:inline-flex;align-items:center;gap:0.6rem;
+    padding:0.95rem 1.8rem;border-radius:999px;
+    font-family:var(--font-body);font-weight:700;font-size:0.95rem;
+    background:var(--primary);color:#fff;border:none;cursor:pointer;
+    box-shadow:0 12px 30px -8px rgba(247,0,145,0.55);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -6px rgba(247,0,145,0.6);}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1.5px solid var(--border);
+    box-shadow:none;
+  }
+  .btn-ghost:hover{border-color:var(--primary);color:var(--primary);}
+  section{padding:5.5rem 0;position:relative;overflow:hidden;}
+  .section-lime{background:#F6FEE3;}
+  .section-dark{background:var(--ink);color:#fff;}
+  .section-dark .ink-soft{color:#B6B7C0;}
+  .card{
+    background:var(--card);border-radius:1.5rem;
+    border:2px solid rgba(247,0,145,0.14);
+    box-shadow:0 20px 45px -20px rgba(3,3,9,0.12);
+  }
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,250,246,0.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;max-width:72rem;margin:0 auto;}
+  .nav img{height:28px;width:auto;}
+  .nav .btn{padding:0.7rem 1.4rem;font-size:0.85rem;}
+
+  /* Hero */
+  .hero{padding:4.5rem 0 5rem;}
+  .hero::before{
+    content:"";position:absolute;top:-10rem;right:-10rem;width:34rem;height:34rem;
+    background:radial-gradient(circle, rgba(247,0,145,0.16), transparent 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;bottom:-14rem;left:-12rem;width:30rem;height:30rem;
+    background:radial-gradient(circle, rgba(195,252,47,0.35), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:3rem;align-items:center;
+    position:relative;z-index:1;
+  }
+  .hero h1{font-size:clamp(2.1rem, 4.4vw, 3.4rem);margin:1rem 0 1.2rem;}
+  .hero h1 .hl{color:var(--primary);}
+  .hero p.lead{font-size:1.1rem;color:var(--ink-soft);max-width:34rem;margin-bottom:2rem;}
+  .hero-cta{display:flex;gap:0.9rem;flex-wrap:wrap;margin-bottom:2rem;}
+  .hero-badges{display:flex;gap:0.6rem;flex-wrap:wrap;}
+  .hero-visual{position:relative;display:flex;justify-content:center;}
+  .hero-visual img{
+    max-width:280px;animation:float 5s ease-in-out infinite;
+    filter:drop-shadow(0 30px 40px rgba(3,3,9,0.25));
+  }
+  @keyframes float{
+    0%,100%{transform:translateY(0px) rotate(-1.5deg);}
+    50%{transform:translateY(-14px) rotate(1.5deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .hero-visual img{animation:none;}
+  }
+
+  /* Section header pattern */
+  .section-head{max-width:38rem;margin-bottom:3rem;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0.8rem 0 0.8rem;}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem;}
+  .section-dark .section-head p{color:#B6B7C0;}
+
+  /* Pain points */
+  .pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;}
+  .pain-card{
+    background:#fff;border-radius:1.5rem;padding:1.6rem;border:1px solid rgba(3,3,9,0.06);
+    box-shadow:0 16px 30px -22px rgba(3,3,9,0.25);
+  }
+  .pain-card .tag{font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--primary-dark);}
+  .pain-card h4{font-size:1.05rem;margin:0.5rem 0 0.4rem;}
+  .pain-card p{margin:0;color:var(--ink-soft);font-size:0.95rem;}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:3rem;}
+  .step{padding:1.8rem;border-radius:1.5rem;background:var(--muted);position:relative;}
+  .step .num{
+    font-family:var(--font-display);font-size:2.2rem;font-weight:700;
+    color:rgba(247,0,145,0.28);line-height:1;margin-bottom:0.6rem;
+  }
+  .step h4{font-size:1.05rem;margin-bottom:0.5rem;}
+  .step p{margin:0;color:var(--ink-soft);font-size:0.92rem;}
+  .dose-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:0.85rem 0;border-bottom:1px solid var(--border);
+    font-size:0.95rem;
+  }
+  .dose-row:last-child{border-bottom:none;}
+  .dose-row .amount{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums;color:var(--primary-dark);}
+  .dose-card{padding:1.8rem 2rem;}
+
+  /* Uso / pra que serve (dark) */
+  .use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+  .use-card{
+    background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);
+    border-radius:1.4rem;padding:1.5rem;
+  }
+  .use-card .em{font-size:1.6rem;margin-bottom:0.6rem;display:block;}
+  .use-card h4{font-size:1rem;margin-bottom:0.35rem;color:#fff;}
+  .use-card p{margin:0;font-size:0.88rem;color:#B6B7C0;}
+
+  /* Público-alvo */
+  .persona-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;}
+  .persona-card{
+    background:#fff;border-radius:1.4rem;padding:1.5rem 1.3rem;
+    border:1px solid rgba(3,3,9,0.06);
+    box-shadow:0 16px 30px -22px rgba(3,3,9,0.25);
+    text-align:left;
+  }
+  .persona-card .pill{margin-bottom:0.9rem;}
+  .persona-card h4{font-size:1rem;margin-bottom:0.4rem;}
+  .persona-card p{margin:0;color:var(--ink-soft);font-size:0.88rem;}
+
+  /* Transparência / nutrição */
+  .nutri-wrap{display:grid;grid-template-columns:0.85fr 1.15fr;gap:2.5rem;align-items:start;}
+  .nutri-wrap img{border-radius:1.5rem;box-shadow:0 24px 50px -20px rgba(3,3,9,0.3);}
+  .ingredients{font-size:0.85rem;color:var(--ink-soft);margin-top:1.2rem;line-height:1.6;}
+  .ingredients strong{color:var(--ink);}
+  .allergen-row{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;}
+
+  footer{background:var(--muted);border-top:1px solid var(--border);padding:3rem 0 2rem;font-size:0.82rem;color:var(--ink-soft);}
+  footer .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem;margin-bottom:2rem;flex-wrap:wrap;}
+  footer .foot-brand{display:flex;align-items:center;gap:0.6rem;}
+  footer .foot-brand img{height:22px;}
+  footer .disclaimer{
+    border-top:1px solid var(--border);padding-top:1.5rem;
+    font-size:0.76rem;line-height:1.7;
+  }
+  footer .links a{margin-right:1.2rem;font-weight:600;color:var(--ink);}
+  footer .links a:hover{color:var(--primary);}
+
+  @media (max-width: 860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .pain-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .use-grid{grid-template-columns:1fr 1fr;}
+    .persona-grid{grid-template-columns:1fr 1fr;}
+    .nutri-wrap{grid-template-columns:1fr;}
+    footer .foot-top{flex-direction:column;}
+  }
+  @media (max-width: 520px){
+    .use-grid{grid-template-columns:1fr;}
+    .persona-grid{grid-template-columns:1fr;}
+    section{padding:3.5rem 0;}
+  }
+
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <img src="images/logo-letz.png" alt="Let'z">
+    <a href="#ativar" class="btn">Quero ser parceiro Let'z</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Suplemento alimentar em goma de mascar</span>
+        <h1>Foco e energia <span class="hl">na palma da mão</span>, sem xícara e sem açúcar.</h1>
+        <p class="lead">Let'z Energy Gum é a primeira goma de mascar energética do Brasil: cafeína, taurina, B6 e B12 em um formato prático que cabe no bolso e age em minutos.</p>
+        <div class="hero-cta">
+          <a href="#como-funciona" class="btn">Ver como funciona</a>
+          <a href="#nutricao" class="btn btn-ghost">Ver informação nutricional</a>
+        </div>
+        <div class="hero-badges">
+          <span class="pill pill-lime">Zero açúcar</span>
+          <span class="pill pill-outline">Vegano</span>
+          <span class="pill pill-outline">Sem glúten</span>
+          <span class="pill pill-ink">75mg cafeína / 3 unid.</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/pacote-letz.png" alt="Embalagem Let'z Energy Gum sabor menta, 12 unidades">
+      </div>
+    </div>
+  </section>
+
+  <!-- DORES -->
+  <section class="section-lime">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">O problema</span>
+        <h2>A queda de energia sempre chega no pior momento.</h2>
+        <p>E as soluções que existem hoje pedem tempo, açúcar ou uma bagagem inteira de suplementos.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="tag">Rotina puxada</span>
+          <h4>O cansaço da tarde chega antes da pausa</h4>
+          <p>Reunião, aula ou plantão não esperam. Precisa de algo que funcione no meio da tarefa, não depois dela.</p>
+        </div>
+        <div class="pain-card">
+          <span class="tag">Café</span>
+          <h4>Cafeína sim, mas nem sempre cabe</h4>
+          <p>Café esfria, enjoa e nem todo lugar tem uma xícara por perto — no trânsito, na academia ou em pé no balcão.</p>
+        </div>
+        <div class="pain-card">
+          <span class="tag">Energético em lata</span>
+          <h4>Energia com efeito colateral de açúcar</h4>
+          <p>A maioria dos energéticos vem cheia de açúcar e calorias — o oposto do que quem se cuida está buscando.</p>
+        </div>
+        <div class="pain-card">
+          <span class="tag">Suplemento em pó</span>
+          <h4>Praticidade zero fora de casa</h4>
+          <p>Pré-treino em pó exige água, coqueteleira e tempo de preparo — inviável para quem vive fora de casa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA -->
+  <section id="como-funciona">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Da embalagem ao efeito, em três passos.</h2>
+        <p>A mastigação acelera a liberação dos ativos direto na mucosa bucal — um caminho mais rápido do que esperar a digestão de uma bebida ou cápsula.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h4>Mastiga 3 unidades</h4>
+          <p>Essa é a porção recomendada: 5,1g com a dose de ativos pensada para um efeito completo.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h4>Absorção pela mucosa</h4>
+          <p>Cafeína, taurina e vitaminas B6/B12 começam a ser liberadas enquanto você mastiga, sem passar pela digestão completa.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h4>Efeito em minutos</h4>
+          <p>Foco e energia entram em ação rapidamente — sem o pico e a queda brusca de bebidas açucaradas.</p>
+        </div>
+      </div>
+      <div class="card dose-card">
+        <div class="dose-row"><span>Cafeína</span><span class="amount">75 mg</span></div>
+        <div class="dose-row"><span>Taurina</span><span class="amount">180 mg</span></div>
+        <div class="dose-row"><span>Vitamina B6</span><span class="amount">1,5 mg <small style="color:var(--ink-soft);font-weight:400;">(115% VD)</small></span></div>
+        <div class="dose-row"><span>Vitamina B12</span><span class="amount">4,8 mg <small style="color:var(--ink-soft);font-weight:400;">(200% VD)</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRA QUE SERVE -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Pra que serve</span>
+        <h2>Um aliado para os momentos que exigem estar 100%.</h2>
+        <p class="ink-soft">Cabe no bolso e resolve o momento — sem precisar planejar com antecedência.</p>
+      </div>
+      <div class="use-grid">
+        <div class="use-card"><span class="em">💻</span><h4>Trabalho de alta demanda</h4><p>Reuniões seguidas, prazos apertados e a tarde que não pode render menos que a manhã.</p></div>
+        <div class="use-card"><span class="em">📚</span><h4>Estudo e provas</h4><p>Foco extra na virada da noite de revisão ou no dia da prova.</p></div>
+        <div class="use-card"><span class="em">🚗</span><h4>Direção longa</h4><p>Viagens e rotas longas, onde manter a atenção é inegociável.</p></div>
+        <div class="use-card"><span class="em">🏋️</span><h4>Treino</h4><p>Um empurrão antes da academia, sem o volume de um pré-treino em pó.</p></div>
+        <div class="use-card"><span class="em">✈️</span><h4>Viagem</h4><p>Prático para levar na bolsa ou no bolso, sem líquido e sem preparo.</p></div>
+        <div class="use-card"><span class="em">🌙</span><h4>Plantões e turnos</h4><p>Para quem trabalha em horários fora do padrão e precisa de energia sob demanda.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PÚBLICO-ALVO -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Público-alvo</span>
+        <h2>Feito para quem vive em movimento.</h2>
+        <p>Let'z foi desenhado para quatro perfis que têm em comum a mesma exigência: energia sem enrolação.</p>
+      </div>
+      <div class="persona-grid">
+        <div class="persona-card">
+          <span class="pill pill-outline">Perfil 1</span>
+          <h4>Profissional de alta demanda</h4>
+          <p>Agenda cheia, reuniões em sequência, pouco tempo para pausas longas.</p>
+        </div>
+        <div class="persona-card">
+          <span class="pill pill-outline">Perfil 2</span>
+          <h4>Estudante em época de prova</h4>
+          <p>Precisa de foco extra em períodos de revisão e provas.</p>
+        </div>
+        <div class="persona-card">
+          <span class="pill pill-outline">Perfil 3</span>
+          <h4>Motorista / app / longas distâncias</h4>
+          <p>Precisa de atenção sustentada por horas na estrada ou no trânsito da cidade.</p>
+        </div>
+        <div class="persona-card">
+          <span class="pill pill-outline">Perfil 4</span>
+          <h4>Praticante de atividade física</h4>
+          <p>Busca um empurrão prático antes do treino, sem o ritual de um pré-treino tradicional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRIÇÃO / TRANSPARÊNCIA -->
+  <section id="nutricao" class="section-lime">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Transparência</span>
+        <h2>O que tem dentro de cada pacote.</h2>
+        <p>12 unidades, sabor menta, sem açúcar. Recomendação de uso: 3 unidades ao dia.</p>
+      </div>
+      <div class="nutri-wrap">
+        <img src="images/pacote-letz-verso.jpeg" alt="Informação nutricional e ingredientes Let'z Energy Gum">
+        <div class="card" style="padding:2rem;">
+          <h4 style="margin-bottom:1rem;">Informação nutricional — porção de 5,1g (3 unidades)</h4>
+          <div class="dose-row"><span>Valor energético</span><span class="amount">8 kcal</span></div>
+          <div class="dose-row"><span>Carboidratos</span><span class="amount">2,7 g</span></div>
+          <div class="dose-row"><span>Açúcares totais / adicionados</span><span class="amount">0 g</span></div>
+          <div class="dose-row"><span>Polióis totais</span><span class="amount">2,7 g</span></div>
+          <div class="dose-row"><span>Vitamina B6</span><span class="amount">1,5 mg (115% VD)</span></div>
+          <div class="dose-row"><span>Vitamina B12</span><span class="amount">4,8 mg (200% VD)</span></div>
+          <div class="dose-row"><span>Taurina</span><span class="amount">180 mg</span></div>
+          <div class="dose-row"><span>Cafeína</span><span class="amount">75 mg</span></div>
+          <p class="ingredients">
+            <strong>Ingredientes:</strong> goma base, taurina, cafeína, vitamina B12 (cianocobalamina), vitamina B6 (cloridrato de pirodoxina), edulcorantes sorbitol, xilitol, manitol, xarope de maltitol, aspartame, acessulfame-K e sucralose, aromatizantes, antiumectante talco (553 iii), umectante glicerina, emulsificante lecitina de soja, corantes artificiais tartrazina e azul brilhante FCF.
+          </p>
+          <div class="allergen-row">
+            <span class="pill pill-outline">Contém derivado de soja</span>
+            <span class="pill pill-lime">Não contém glúten</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img src="images/logo-letz.png" alt="Let'z">
+      </div>
+      <div class="links">
+        <a href="https://letzgum.com.br" target="_blank" rel="noopener">letzgum.com.br</a>
+        <a href="https://instagram.com/letz.gum" target="_blank" rel="noopener">@letz.gum</a>
+      </div>
+    </div>
+    <div class="disclaimer">
+      Recomendado para maiores de 19 anos. Este produto não é um medicamento. Não exceder a recomendação diária de consumo indicada na embalagem (3 unidades ao dia). Mantenha fora do alcance de crianças. Este produto não deve ser consumido por gestantes, lactantes e crianças. Proteger do calor e da umidade.
+      <br><br>
+      Fabricante: Florestal Alimentos S/A — Rod. BR 386, km 343, Caixa postal 75.95905.130, Lajeado — RS. CNPJ 91.155.259/0001-67. Indústria brasileira.
+      <br><br>
+      © 2026 Let'z Energy Gum. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
